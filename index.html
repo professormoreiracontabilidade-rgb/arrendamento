@@ -1,0 +1,499 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Questões de Arrendamento Mercantil</title>
+<style>
+* { box-sizing: border-box; }
+body {
+  margin: 0;
+  font-family: Arial, Helvetica, sans-serif;
+  background: linear-gradient(160deg, #020617, #082f49, #0f172a);
+  color: #f8fafc;
+  min-height: 100vh;
+}
+.app {
+  width: 100%;
+  max-width: 430px;
+  margin: 0 auto;
+  min-height: 100vh;
+  padding: 16px;
+  display: flex;
+  flex-direction: column;
+}
+header {
+  text-align: center;
+  padding: 18px 12px;
+  border-radius: 22px;
+  background: #061a35;
+  border: 2px solid rgba(147,197,253,.45);
+  box-shadow: 0 12px 28px rgba(0,0,0,.35);
+  margin-bottom: 14px;
+}
+header h1 {
+  margin: 0;
+  font-size: 27px;
+  line-height: 1.1;
+  color: #dbeafe;
+}
+header p {
+  margin: 9px 0 0;
+  font-size: 17px;
+  color: #bfdbfe;
+  font-weight: 700;
+}
+.progress-wrap {
+  background: rgba(255,255,255,.15);
+  border-radius: 999px;
+  height: 13px;
+  overflow: hidden;
+  margin: 8px 0 14px;
+}
+.progress {
+  height: 100%;
+  width: 0%;
+  background: #38bdf8;
+  transition: width .25s ease;
+}
+.slide {
+  display: none;
+  animation: fade .25s ease;
+}
+.slide.active { display: block; }
+@keyframes fade {
+  from { opacity: .4; transform: translateY(8px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+.topline {
+  text-align: center;
+  font-size: 19px;
+  font-weight: 900;
+  color: #e0f2fe;
+  margin-bottom: 10px;
+}
+h2 {
+  font-size: 30px;
+  margin: 10px 0;
+  text-align: center;
+  color: #ffffff;
+}
+.badge {
+  background: #0c4a6e;
+  border: 1px solid #7dd3fc;
+  color: #e0f2fe;
+  padding: 10px;
+  border-radius: 16px;
+  font-size: 16px;
+  font-weight: 800;
+  text-align: center;
+  margin-bottom: 12px;
+}
+.box {
+  background: #f8fafc;
+  color: #061a35;
+  border-radius: 20px;
+  padding: 18px;
+  font-size: 21px;
+  line-height: 1.45;
+  font-weight: 700;
+  box-shadow: 0 10px 22px rgba(0,0,0,.28);
+  border: 3px solid #60a5fa;
+}
+.box p { margin: 0 0 16px; }
+.box p:last-child { margin-bottom: 0; }
+.box ul {
+  margin: 8px 0 16px;
+  padding-left: 24px;
+}
+.box li { margin-bottom: 10px; }
+.answer h3 {
+  margin: 18px 0 10px;
+  padding: 15px;
+  border-radius: 18px;
+  background: #022c22;
+  border: 2px solid #86efac;
+  color: #dcfce7;
+  font-size: 25px;
+  text-align: center;
+}
+.resolution {
+  background: #e0f2fe;
+  border-color: #38bdf8;
+}
+.controls {
+  position: sticky;
+  bottom: 0;
+  background: linear-gradient(0deg, #020617 75%, rgba(2,6,23,0));
+  padding: 16px 0 8px;
+  margin-top: auto;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+}
+button {
+  border: none;
+  border-radius: 18px;
+  padding: 16px 10px;
+  font-size: 22px;
+  font-weight: 900;
+  cursor: pointer;
+  color: white;
+  background: #075985;
+  border: 2px solid #7dd3fc;
+  box-shadow: 0 8px 14px rgba(0,0,0,.30);
+}
+button:active { transform: scale(.98); }
+.restart {
+  grid-column: 1 / 3;
+  background: #0f172a;
+}
+.jump {
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  gap: 7px;
+  margin-top: 14px;
+}
+.jump button {
+  font-size: 16px;
+  padding: 10px 4px;
+  border-radius: 12px;
+  background: #1e3a8a;
+}
+footer {
+  text-align: center;
+  font-size: 15px;
+  font-weight: 800;
+  color: #bfdbfe;
+  padding: 12px 0 4px;
+}
+</style>
+</head>
+<body>
+<div class="app">
+<header>
+  <h1>ARRRENDAMENTO MERCANTIL</h1>
+  <p>Questões + Respostas Comentadas</p>
+</header>
+
+<div class="progress-wrap"><div class="progress" id="progress"></div></div>
+
+<main id="slides">
+
+<section class="slide active" data-index="0">
+  <div class="topline">Questão 1 de 9</div>
+  <h2>📘 Questão 1</h2>
+  <div class="badge">FCC - AFRE (SEFAZ SP)/SEFAZ SP/Tecnologia da Informação e Comunicação/2026</div>
+  <div class="box question">
+    <p>FCC - AFRE (SEFAZ SP)/SEFAZ SP/Tecnologia da Informação e Comunicação/2026<br>1)  A empresa Máquinas Fortes S.A. realizou, em 31/12/2024, um contrato de arrendamento de uma máquina para utilizar em suas operações. A vida útil econômica estimada para a máquina é 8 anos e não terá valor de revenda no final desse prazo. O contrato será pago em 4 prestações anuais, iguais e consecutivas de R$ 1.180.912,47, a taxa implícita do contrato é 7% a.a. e a primeira prestação vencerá em 31/12/2025. Sabendo-se que, na data de início do contrato, o valor justo da máquina era R$ 4.200.000, o valor presente das prestações era R$ 4.000.000 e a empresa pretende ficar com a máquina no final do contrato, a empresa Máquinas Fortes S.A. reconheceu<br>a)  um ativo de R$ 4.200.000, em 31/12/2024.<br>b)  uma despesa de depreciação de R$ 1.000.000, em 2025.<br>c)  um impacto negativo no resultado de 2025 de R$ 780.000.<br>d)  um impacto negativo no resultado de 2025 de R$ 1.180.912,47.<br>e)  um passivo de R$ 4.723.649,88, em 31/12/2024.</p>
+  </div>
+  <div class="answer">
+    <h3>✅ Gabarito: Letra C</h3>
+    <div class="box resolution">
+      <p>A empresa Máquinas Fortes S.A., na condição de arrendatária, deve contabilizar o contrato reconhecendo inicialmente um ativo de direito de uso e um passivo de arrendamento, conforme as regras do Pronunciamento Técnico CPC 06 (R2).<br>Abaixo está o passo a passo da contabilização correta para este cenário:<br>1. Reconhecimento Inicial (em 31/12/2024) Na data de início do contrato, a empresa deve mensurar o passivo de arrendamento pelo valor presente das prestações que ainda não foram pagas. O custo do ativo de direito de uso compreenderá o valor dessa mensuração inicial do passivo. O valor justo da máquina (R$ 4.200.000) não é utilizado como limite para a mensuração inicial pelo arrendatário neste caso.</p>
+<ul><li>Passivo de Arrendamento: O valor presente das 4 prestações de R$ 1.180.912,47, descontadas à taxa de 7% a.a., já foi fornecido no cenário e corresponde a R$ 4.000.000,00.</li></ul>
+<ul><li>Ativo de Direito de Uso: Deve ser registrado pelo mesmo valor do passivo, ou seja, R$ 4.000.000,00.</li><li>Lançamento Contábil Inicial (31/12/2024):</li></ul>
+<ul><li>Débito: Ativo de Direito de Uso - Máquinas (Ativo Não Circulante): R$ 4.000.000,00</li></ul>
+<ul><li>Crédito: Passivo de Arrendamento (Circulante e Não Circulante): R$ 4.000.000,00</li><li>2. Mensuração Subsequente: Depreciação do Ativo (Ano de 2025) A regra estabelece que, se o contrato transferir a propriedade ou se houver a intenção de o arrendatário ficar com a máquina (o custo refletindo o exercício da opção de compra), o ativo deve ser depreciado desde a data de início até o fim da vida útil do ativo subjacente.</li></ul>
+<ul><li>Prazo de Depreciação: Deve-se utilizar a vida útil econômica estimada de 8 anos, e não o prazo do contrato de 4 anos.</li></ul>
+<ul><li>Base de Cálculo: R$ 4.000.000,00 (sem valor residual).</li></ul>
+<ul><li>Quota de Depreciação Anual: R$ 4.000.000,00 / 8 anos = R$ 500.000,00 por ano.</li><li>Lançamento Contábil da Depreciação (31/12/2025):</li></ul>
+<ul><li>Débito: Despesa com Depreciação (Resultado): R$ 500.000,00</li></ul>
+<ul><li>Crédito: Depreciação Acumulada (Ativo Não Circulante): R$ 500.000,00</li><li>3. Mensuração Subsequente: Passivo e Juros (Ano de 2025) Após a data de início, o passivo de arrendamento deve ser aumentado para refletir os juros incorridos (produzindo uma taxa periódica constante sobre o saldo) e reduzido pelos pagamentos efetuados. Os juros devem ser apresentados na Demonstração do Resultado separadamente do encargo de depreciação.</li></ul>
+<ul><li>Despesa Financeira (Juros em 2025): R$ 4.000.000,00 x 7% a.a. = R$ 280.000,00.</li></ul>
+<ul><li>Pagamento da 1ª Parcela: R$ 1.180.912,47.</li></ul>
+<ul><li>Amortização do Principal do Passivo: R$ 1.180.912,47 (parcela) - R$ 280.000,00 (juros) = R$ 900.912,47.</li></ul>
+<ul><li>Novo Saldo do Passivo (para 2026): R$ 4.000.000,00 - R$ 900.912,47 = R$ 3.099.087,53.</li><li>Lançamentos Contábeis do Pagamento e Juros (31/12/2025):</li></ul>
+<ul><li>Débito: Despesa Financeira - Juros de Arrendamento (Resultado): R$ 280.000,00</li></ul>
+<ul><li>Débito: Passivo de Arrendamento (Circulante): R$ 900.912,47</li></ul>
+<ul><li>Crédito: Caixa/Bancos (Ativo Circulante): R$ 1.180.912,47</li><li>Resumo dos Impactos após o primeiro ano (31/12/2025):</li></ul>
+<ul><li>Impacto total no Resultado em 2025: R$ 780.000,00 negativos (R$ 500.000,00 de depreciação + R$ 280.000,00 de juros).</li></ul>
+<ul><li>Saldo Contábil do Ativo de Direito de Uso: R$ 3.500.000,00.</li></ul>
+<ul><li>Saldo Contábil do Passivo de Arrendamento: R$ 3.099.087,53.</li></ul>
+    </div>
+  </div>
+</section>
+
+<section class="slide " data-index="1">
+  <div class="topline">Questão 2 de 9</div>
+  <h2>📘 Questão 2</h2>
+  <div class="badge">FCC - AFRE (SEFAZ SP)/SEFAZ SP/Gestão Tributária/2026</div>
+  <div class="box question">
+    <p>FCC - AFRE (SEFAZ SP)/SEFAZ SP/Gestão Tributária/2026<br>2)  A empresa Só Financiamentos S.A. realizou, em 31/12/2024, um contrato de arrendamento de uma máquina que será utilizada em suas operações. A vida útil econômica estimada para a máquina é 10 anos e não terá valor de revenda. O contrato será pago em 5 prestações anuais, iguais e consecutivas de R$ 561.568, a taxa implícita do contrato é 4% a.a. e a primeira prestação vencerá em 31/12/2025. Sabendo-se que, na data de início do contrato, o valor justo da máquina era R$ 2.600.000, o valor presente das prestações do contrato era R$ 2.500.000 e que a empresa pretende ficar com a máquina no final do prazo do contrato, a empresa Só Financiamentos S.A. reconheceu<br>a)  um passivo de R$ 2.807.840, em 31/12/2024.<br>b)  um impacto negativo no resultado de 2025 no valor de R$ 350.000.<br>c)  um ativo de R$ 2.600.000, em 31/12/2024.<br>d)  uma despesa de depreciação de R$ 500.000 no resultado de 2025.<br>e)  um impacto negativo no resultado de 2025 no valor de R$ 561.568.</p>
+  </div>
+  <div class="answer">
+    <h3>✅ Gabarito: Letra B</h3>
+    <div class="box resolution">
+      <p>A empresa Só Financiamentos S.A., na condição de arrendatária, deve contabilizar o contrato reconhecendo inicialmente um ativo de direito de uso e um passivo de arrendamento, conforme as regras do Pronunciamento Técnico CPC 06 (R2).<br>Abaixo detalho o passo a passo da contabilização correta para este cenário:<br>1. Reconhecimento Inicial (em 31/12/2024) Na data de início do contrato, a empresa deve mensurar o passivo de arrendamento pelo valor presente dos pagamentos que não foram efetuados nessa data. O custo inicial do ativo de direito de uso deve corresponder ao valor dessa mensuração inicial do passivo. O valor justo da máquina (R$ 2.600.000) não é utilizado como limite para a mensuração inicial pelo arrendatário.</p>
+<ul><li>Passivo de Arrendamento: O valor presente das 5 prestações de R$ 561.568, descontadas à taxa implícita de 4% a.a., já foi fornecido no cenário e totaliza R$ 2.500.000,00.</li></ul>
+<ul><li>Ativo de Direito de Uso: Deve ser registrado pelo mesmo valor do passivo inicial, ou seja, R$ 2.500.000,00.</li><li>Lançamento Contábil Inicial (31/12/2024):</li></ul>
+<ul><li>Débito: Ativo de Direito de Uso - Máquinas (Ativo Não Circulante): R$ 2.500.000,00</li></ul>
+<ul><li>Crédito: Passivo de Arrendamento (Circulante e Não Circulante): R$ 2.500.000,00</li><li>2. Mensuração Subsequente: Depreciação do Ativo (Ano de 2025) A norma estabelece que, se o contrato transferir a propriedade ou se houver a certeza razoável de que o arrendatário ficará com o bem, o ativo deve ser depreciado desde a data de início até o fim da vida útil do ativo subjacente.</li></ul>
+<ul><li>Prazo de Depreciação: Como a empresa pretende ficar com a máquina, deve-se utilizar a vida útil econômica estimada de 10 anos, e não o prazo do contrato de 5 anos.</li></ul>
+<ul><li>Base de Cálculo: R$ 2.500.000,00 (sem valor de revenda/residual).</li></ul>
+<ul><li>Quota de Depreciação Anual: R$ 2.500.000,00 / 10 anos = R$ 250.000,00 por ano.</li><li>Lançamento Contábil da Depreciação (31/12/2025):</li></ul>
+<ul><li>Débito: Despesa com Depreciação (Resultado): R$ 250.000,00</li></ul>
+<ul><li>Crédito: Depreciação Acumulada (Ativo Não Circulante): R$ 250.000,00</li><li>3. Mensuração Subsequente: Passivo e Juros (Ano de 2025) Após a data de início, o passivo de arrendamento deve ser aumentado para refletir os juros incorridos (produzindo uma taxa periódica constante sobre o saldo) e reduzido pelos pagamentos efetuados. Os juros devem ser apresentados na Demonstração do Resultado separadamente do encargo de depreciação.</li></ul>
+<ul><li>Despesa Financeira (Juros em 2025): R$ 2.500.000,00 x 4% a.a. = R$ 100.000,00.</li></ul>
+<ul><li>Pagamento da 1ª Parcela: R$ 561.568,00.</li></ul>
+<ul><li>Amortização do Principal do Passivo: R$ 561.568,00 (parcela) - R$ 100.000,00 (juros) = R$ 461.568,00.</li></ul>
+<ul><li>Novo Saldo do Passivo (para 2026): R$ 2.500.000,00 - R$ 461.568,00 = R$ 2.038.432,00.</li><li>Lançamentos Contábeis do Pagamento e Juros (31/12/2025):</li></ul>
+<ul><li>Débito: Despesa Financeira - Juros de Arrendamento (Resultado): R$ 100.000,00</li></ul>
+<ul><li>Débito: Passivo de Arrendamento (Circulante): R$ 461.568,00</li></ul>
+<ul><li>Crédito: Caixa/Bancos (Ativo Circulante): R$ 561.568,00</li><li>Resumo dos Impactos após o primeiro ano (31/12/2025):</li></ul>
+<ul><li>Impacto total no Resultado em 2025: R$ 350.000,00 negativos (R$ 250.000,00 de depreciação + R$ 100.000,00 de juros financeiros).</li></ul>
+<ul><li>Saldo Contábil do Ativo de Direito de Uso: R$ 2.250.000,00 (Custo de R$ 2.500.000,00 - R$ 250.000,00 de depreciação acumulada).</li></ul>
+<ul><li>Saldo Contábil do Passivo de Arrendamento: R$ 2.038.432,00.</li></ul>
+    </div>
+  </div>
+</section>
+
+<section class="slide " data-index="2">
+  <div class="topline">Questão 3 de 9</div>
+  <h2>📘 Questão 3</h2>
+  <div class="badge">FCC - AJ TRT11/TRT 11/Administrativa/Contabilidade/2024</div>
+  <div class="box question">
+    <p>FCC - AJ TRT11/TRT 11/Administrativa/Contabilidade/2024<br>3)  Em 1º de janeiro de 2020, a empresa A assinou contrato de arrendamento com a empresa B. O contrato tem duração de 10 anos e prevê que a empresa A transfira à empresa B uma máquina que será utilizada no processo de produção da empresa B. O contrato estabelece ainda que sejam pagas parcelas anuais no valor de R$ 35.000,00, sempre no último dia do mês de dezembro. A taxa de juros implícita no arrendamento é de 10% ao ano e o valor presente do contrato é R$ 215.059,85. A máquina tem vida útil estimada de 10 anos e o valor residual não garantido dela ao final do contrato é de R$ 20.000,00. Admita que todos os riscos e benefícios inerentes ao ativo subjacente foram transferidos à empresa B. Com base apenas nas informações apresentadas,<br>a)  os juros pagos pelo arrendatário em 2020, relativos ao ativo subjacente, foram de aproximadamente R$ 3.500,00.<br>b)  além do reconhecimento dos efeitos do arrendamento em Balanço Patrimonial, Demonstração do Resultado e Demonstração dos Fluxos de Caixa, o arrendatário precisa também divulgar tais informações em Notas Explicativas.<br>c)  por se tratar de arrendamento financeiro, o arrendador não deve reconhecer o ativo subjacente em seu Balanço Patrimonial.<br>d)  a despesa anual de depreciação do arrendatário em 2021 foi de R$ 21.505,98.<br>e)  o ativo subjacente deve ser apresentado no Balanço Patrimonial do arrendatário, de forma destacada ou junto com seus outros ativos imobilizados, pelo valor de R$ 350.000,00.</p>
+  </div>
+  <div class="answer">
+    <h3>✅ Gabarito: Letra B</h3>
+    <div class="box resolution">
+      <p>Para contabilizar corretamente este contrato, precisamos analisar as perspectivas tanto da Empresa B (Arrendatária) quanto da Empresa A (Arrendadora), seguindo as diretrizes do CPC 06 (R2).<br>Como o contrato transfere todos os riscos e benefícios inerentes à propriedade do ativo para a Empresa B e o prazo abrange toda a vida útil da máquina, este é classificado como um arrendamento financeiro.<br>Abaixo detalho o passo a passo da contabilização para ambas as empresas:<br>1. Contabilidade na Empresa B (Arrendatária)<br>A arrendatária deve reconhecer um ativo de direito de uso e um passivo de arrendamento. O valor residual não garantido de R$ 20.000,00 não é incluído na mensuração do passivo do arrendatário, pois não é uma garantia de valor residual dada por ele.<br>Reconhecimento Inicial (01/01/2020):</p>
+<ul><li>Passivo de Arrendamento: É mensurado pelo valor presente das 10 parcelas anuais de R$ 35.000,00, descontadas a 10% a.a. O problema já fornece esse valor: R$ 215.059,85.</li></ul>
+<ul><li>Ativo de Direito de Uso: É mensurado inicialmente pelo mesmo valor do passivo (assumindo a ausência de custos diretos iniciais), ou seja, R$ 215.059,85.</li><li>Lançamento (01/01/2020):</li></ul>
+<ul><li>Débito: Ativo de Direito de Uso (Ativo Não Circulante): R$ 215.059,85</li></ul>
+<ul><li>Crédito: Passivo de Arrendamento (Circulante e Não Circulante): R$ 215.059,85</li><li>Mensuração Subsequente (Final do 1º ano - 31/12/2020):</li></ul>
+<ul><li>Despesa com Depreciação: Como o ativo será utilizado por toda a sua vida útil estimada de 10 anos, a depreciação linear será: R$ 215.059,85 / 10 anos = R$ 21.505,99.</li></ul>
+<ul><li>Despesa Financeira (Juros): 10% sobre o saldo inicial do passivo de R$ 215.059,85 = R$ 21.505,99.</li></ul>
+<ul><li>Amortização do Passivo: Pagamento (R$ 35.000,00) - Juros (R$ 21.505,99) = R$ 13.494,01.</li></ul>
+<ul><li>Novo Saldo do Passivo: R$ 215.059,85 - R$ 13.494,01 = R$ 201.565,84.</li><li>Lançamentos (31/12/2020):</li></ul>
+<ul><li>Débito: Despesa com Depreciação (Resultado): R$ 21.505,99</li></ul>
+<ul><li>Crédito: Depreciação Acumulada (Ativo Não Circulante): R$ 21.505,99</li></ul>
+<ul><li>Débito: Despesa Financeira - Juros (Resultado): R$ 21.505,99</li></ul>
+<ul><li>Débito: Passivo de Arrendamento (Circulante): R$ 13.494,01</li></ul>
+<ul><li>Crédito: Caixa/Bancos (Ativo Circulante): R$ 35.000,00</li><li>________________________________________</li><li>2. Contabilidade na Empresa A (Arrendadora)</li><li>O arrendador deve baixar o ativo (máquina) do seu balanço patrimonial e reconhecer um valor a receber (recebível) classificado como arrendamento financeiro, equivalente ao investimento líquido no arrendamento.</li><li>Diferente do arrendatário, o arrendador deve incluir o valor residual não garantido na sua base de cálculo do investimento bruto e líquido.</li><li>Cálculo do Investimento Líquido Inicial:</li></ul>
+<ul><li>Valor Presente das Parcelas = R$ 215.059,85</li></ul>
+<ul><li>Valor Presente do Valor Residual (R$ 20.000,00 descontados a 10% por 10 anos) = R$ 20.000,00 / (1,10)^10 = R$ 7.710,87</li></ul>
+<ul><li>Total do Recebível de Arrendamento (01/01/2020) = R$ 215.059,85 + R$ 7.710,87 = R$ 222.770,72.</li><li>Reconhecimento Inicial (01/01/2020):</li></ul>
+<ul><li>Débito: Recebíveis de Arrendamento Financeiro (Circulante e Não Circulante): R$ 222.770,72</li></ul>
+<ul><li>Crédito: Máquinas e Equipamentos (Ativo Não Circulante): R$ 222.770,72 (Pelo valor contábil de baixa, assumindo ser equivalente neste cenário).</li><li>Mensuração Subsequente (Final do 1º ano - 31/12/2020): O arrendador deve reconhecer a receita financeira ao longo do prazo para refletir uma taxa de retorno periódica constante sobre seu investimento líquido.</li></ul>
+<ul><li>Receita Financeira: 10% sobre o investimento líquido inicial de R$ 222.770,72 = R$ 22.277,07.</li></ul>
+<ul><li>Amortização do Recebível: Recebimento (R$ 35.000,00) - Receita (R$ 22.277,07) = R$ 12.722,93.</li></ul>
+<ul><li>Novo Saldo do Recebível: R$ 222.770,72 - R$ 12.722,93 = R$ 210.047,79.</li><li>Lançamentos (31/12/2020):</li></ul>
+<ul><li>Débito: Caixa/Bancos (Ativo Circulante): R$ 35.000,00</li></ul>
+<ul><li>Crédito: Receita Financeira - Arrendamento (Resultado): R$ 22.277,07</li></ul>
+<ul><li>Crédito: Recebíveis de Arrendamento Financeiro (Circulante): R$ 12.722,93</li></ul>
+    </div>
+  </div>
+</section>
+
+<section class="slide " data-index="3">
+  <div class="topline">Questão 4 de 9</div>
+  <h2>📘 Questão 4</h2>
+  <div class="badge">FCC - AJ TRT7/TRT 7/Administrativa/Contabilidade/2024</div>
+  <div class="box question">
+    <p>FCC - AJ TRT7/TRT 7/Administrativa/Contabilidade/2024<br>4)  A NEC TG D6 (R1) - Arrendamentos estabelece que a classificação de um arrendamento como financeiro ou operacional depende da essência da transação e não da forma do contrato. Assim, considere as assertivas a seguir que descrevem situações que podem dar indícios da essência de uma transação envolvendo arrendamento:<br>I. O prazo do arrendamento ser equivalente à maior parte da vida econômica do ativo subjacente, mesmo se à propriedade não for transferida.<br>II. O ativo subjacente ser de natureza tão especializada que somente o arrendatário pode usá-lo sem modificações importantes.<br>III. Na data da celebração do arrendamento, seu custo de aquisição equivaler substancialmente à totalidade do valor justo do ativo subjacente.<br>As situações que, em essência, referem-se à transação com arrendamento financeiro constam em:<br>a)  I, apenas.<br>b)  I e II, apenas.<br>c)  I e III, apenas.<br>d)  II e III, apenas.<br>e)  I, II e III.</p>
+  </div>
+  <div class="answer">
+    <h3>✅ Gabarito: Letra B</h3>
+    <div class="box resolution">
+      <p>Analisando as assertivas apresentadas com base nos critérios de classificação de arrendamento previstos pelo Pronunciamento Técnico CPC 06 (R2), conclui-se que apenas as assertivas I e II estão corretas.<br>Abaixo detalho a análise de cada uma:</p>
+<ul><li>Assertiva I - Correta: A norma estabelece expressamente que uma das situações que normalmente levam um arrendamento a ser classificado como financeiro é quando o prazo do arrendamento é equivalente à maior parte da vida econômica do ativo subjacente, mesmo se a propriedade não for transferida.</li></ul>
+<ul><li>Assertiva II - Correta: A norma também elenca como um indicador de arrendamento financeiro a situação em que o ativo subjacente é de natureza tão especializada que somente o arrendatário pode usá-lo sem modificações importantes.</li></ul>
+<ul><li>Assertiva III - Incorreta: O erro desta assertiva está no termo utilizado para a comparação. De acordo com o CPC 06 (R2), o indício de arrendamento financeiro ocorre quando, na data da celebração do arrendamento, o valor presente dos recebimentos do arrendamento (e não o seu &quot;custo de aquisição&quot;) equivale substancialmente à totalidade do valor justo do ativo subjacente.</li><li>Portanto, as situações I e II representam corretamente os indícios de que o contrato transfere substancialmente todos os riscos e benefícios inerentes à propriedade do ativo, caracterizando a essência de uma transação de arrendamento financeiro.</li></ul>
+    </div>
+  </div>
+</section>
+
+<section class="slide " data-index="4">
+  <div class="topline">Questão 5 de 9</div>
+  <h2>📘 Questão 5</h2>
+  <div class="badge">FCC - Ana Fom (AFAP)/AFAP/Contador/2019</div>
+  <div class="box question">
+    <p>FCC - Ana Fom (AFAP)/AFAP/Contador/2019<br>5)  Uma empresa obteve um equipamento industrial por meio de um contrato de arrendamento. O contrato foi realizado em 31/12/2016, o prazo total é de 8 anos e a empresa pagará 8 parcelas anuais de R$ 502.403,29, vencendo-se a primeira parcela em 31/12/2017. O valor presente das parcelas do contrato, na data de início do arrendamento, era R$ 3.000.000,00 e foicalculado com a taxa implícita de juros do contrato que era 7% ao ano.<br>No final do prazo do contrato o equipamento será transferido gratuitamente para a empresa que pretende ficar com o mesmo após este prazo. Sabendo-se que a empresa estimou a vida útil para o equipamento em 10 anos e o valor residual esperado em R$ 480.000,00, a despesa total reconhecida na Demonstração do Resultado de 2017, decorrente da operação de arrendamento realizada foi, em reais,<br>a)  502.403,29.<br>b)  252.000,00.<br>c)  462.000,00.<br>d)  210.000,00.<br>e)  585.000,00.</p>
+  </div>
+  <div class="answer">
+    <h3>✅ Gabarito: Letra C</h3>
+    <div class="box resolution">
+      <p>A despesa total reconhecida na Demonstração do Resultado de 2017 decorrente da operação de arrendamento foi de R$ 462.000,00.<br>Esse impacto é composto pela soma da despesa de depreciação do ativo de direito de uso e da despesa de juros sobre o passivo de arrendamento, que devem ser reconhecidas no resultado e apresentadas separadamente.<br>Abaixo detalho o passo a passo da contabilização exigida pela norma para chegar a esse valor:<br>1. Reconhecimento Inicial (em 31/12/2016) Na data de início do contrato, a empresa (arrendatária) deve reconhecer um ativo de direito de uso e um passivo de arrendamento. O passivo é mensurado pelo valor presente das parcelas, que o problema informa ser de R$ 3.000.000,00. O ativo de direito de uso é registrado inicialmente ao custo, que compreende este mesmo valor da mensuração inicial do passivo.<br>2. Despesa com Depreciação (Ano de 2017) De acordo com as regras de mensuração subsequente, se o contrato transferir a propriedade do ativo subjacente para o arrendatário ao fim do prazo do contrato (o equipamento será transferido gratuitamente e a empresa ficará com ele), a depreciação do ativo de direito de uso deve ocorrer desde a data de início até o fim da vida útil do ativo subjacente.</p>
+<ul><li>Prazo de Depreciação: Utiliza-se a vida útil estimada de 10 anos, e não os 8 anos do contrato.</li></ul>
+<ul><li>Base de Cálculo (Valor Depreciável): Custo inicial do ativo (R$ 3.000.000,00) subtraído do valor residual esperado (R$ 480.000,00) = R$ 2.520.000,00.</li></ul>
+<ul><li>Despesa de Depreciação Anual: R$ 2.520.000,00 / 10 anos = R$ 252.000,00.</li><li>3. Despesa Financeira com Juros (Ano de 2017) Ao longo do prazo do arrendamento, o passivo deve ser aumentado para refletir os juros incorridos em cada período, produzindo uma taxa constante sobre o saldo remanescente.</li></ul>
+<ul><li>Cálculo dos Juros: Aplica-se a taxa implícita de 7% a.a. sobre o saldo do passivo no início de 2017 (R$ 3.000.000,00).</li></ul>
+<ul><li>Despesa Financeira Anual: R$ 3.000.000,00 x 7% = R$ 210.000,00.</li><li>4. Impacto Total no Resultado de 2017 Somando as duas contas de resultado calculadas para o exercício de 2017, temos:</li></ul>
+<ul><li>R$ 252.000,00 (Depreciação) + R$ 210.000,00 (Juros) = R$ 462.000,00 de despesa total.</li></ul>
+    </div>
+  </div>
+</section>
+
+<section class="slide " data-index="5">
+  <div class="topline">Questão 6 de 9</div>
+  <h2>📘 Questão 6</h2>
+  <div class="badge">FCC - AFTM (Pref Manaus)/Pref Manaus/2019</div>
+  <div class="box question">
+    <p>FCC - AFTM (Pref Manaus)/Pref Manaus/2019<br>6)  Um contrato de arrendamento foi realizado por uma empresa para a utilização de um equipamento industrial. O contrato será pago em 36 parcelas mensais de R$ 32.135,00 e uma parcela adicional no valor de R$ 100.000,00 que deverá ser paga juntamente com a 36ª parcela mensal. As demais informações sobre o contrato são as seguintes:<br>− Data do contrato: 01/12/2018<br>− Taxa implícita de juros do contrato: 1,2% ao mês<br>− Valor presente das parcelas em 01/12/2018: R$ 1.000.000,00<br>− Vida útil do equipamento para a empresa: 7 anos<br>− Valor residual esperado de venda do equipamento pela empresa: R$ 328.000,00<br>O valor total das despesas que afetaram o resultado de dezembro de 2018, decorrentes do contrato de arrendamento citado foi, em reais:<br>a)  32.135,00.<br>b)  12.000,00.<br>c)  20.000,00.<br>d)  8.000,00.<br>e)  23.904,76.</p>
+  </div>
+  <div class="answer">
+    <h3>✅ Gabarito: Letra C</h3>
+    <div class="box resolution">
+      <p>De acordo com o Pronunciamento Técnico CPC 06 (R2), a empresa (arrendatária) deve contabilizar este contrato reconhecendo inicialmente um ativo de direito de uso e um passivo de arrendamento. A existência de uma parcela adicional no fim do contrato aliada à expectativa de uso por 7 anos e venda posterior do equipamento demonstra que o contrato reflete o exercício de uma opção de compra pela empresa.<br>Abaixo detalho o passo a passo da contabilização para o primeiro mês da operação:<br>1. Reconhecimento Inicial (em 01/12/2018) Na data de início do contrato, a empresa deve mensurar o passivo de arrendamento pelo valor presente dos pagamentos do arrendamento (parcelas mensais + opção de compra) descontados pela taxa implícita de 1,2% ao mês. O problema já fornece o resultado desse valor presente: R$ 1.000.000,00. O ativo de direito de uso deve ser mensurado inicialmente ao custo, que compreende o valor da mensuração inicial do passivo.<br>Lançamento Contábil Inicial:</p>
+<ul><li>Débito: Ativo de Direito de Uso - Máquinas e Equipamentos (Ativo Não Circulante): R$ 1.000.000,00</li></ul>
+<ul><li>Crédito: Passivo de Arrendamento (Circulante e Não Circulante): R$ 1.000.000,00</li><li>2. Mensuração Subsequente: Depreciação do Ativo (Dezembro de 2018) A norma estabelece que, se o custo do ativo de direito de uso refletir que o arrendatário exercerá a opção de compra, a entidade deve depreciar o ativo de direito de uso desde a data de início até o fim da vida útil do ativo subjacente.</li></ul>
+<ul><li>Prazo de Depreciação: Deve-se utilizar a vida útil do equipamento de 7 anos (84 meses), e não o prazo de pagamento de 36 meses.</li></ul>
+<ul><li>Base de Cálculo: Custo inicial do ativo (R$ 1.000.000,00) menos o valor residual esperado ao final da vida útil (R$ 328.000,00) = R$ 672.000,00.</li></ul>
+<ul><li>Despesa de Depreciação Mensal: R$ 672.000,00 / 84 meses = R$ 8.000,00.</li><li>Lançamento Contábil da Depreciação (31/12/2018):</li></ul>
+<ul><li>Débito: Despesa com Depreciação (Resultado): R$ 8.000,00</li></ul>
+<ul><li>Crédito: Depreciação Acumulada (Ativo Não Circulante): R$ 8.000,00</li><li>3. Mensuração Subsequente: Passivo e Juros (Dezembro de 2018) Após a data de início, o passivo de arrendamento deve ser aumentado para refletir os juros incorridos e reduzido pelos pagamentos efetuados. Na Demonstração do Resultado, a despesa de juros deve ser apresentada separadamente do encargo de depreciação.</li></ul>
+<ul><li>Despesa Financeira (Juros do 1º mês): R$ 1.000.000,00 x 1,2% a.m. = R$ 12.000,00.</li></ul>
+<ul><li>Pagamento da 1ª Parcela: R$ 32.135,00.</li></ul>
+<ul><li>Amortização do Principal do Passivo: R$ 32.135,00 (parcela) - R$ 12.000,00 (juros) = R$ 20.135,00.</li></ul>
+<ul><li>Novo Saldo do Passivo: R$ 1.000.000,00 - R$ 20.135,00 = R$ 979.865,00.</li><li>Lançamentos Contábeis do Pagamento e Juros (31/12/2018):</li></ul>
+<ul><li>Débito: Despesa Financeira - Juros de Arrendamento (Resultado): R$ 12.000,00</li></ul>
+<ul><li>Débito: Passivo de Arrendamento (Circulante): R$ 20.135,00</li></ul>
+<ul><li>Crédito: Caixa/Bancos (Ativo Circulante): R$ 32.135,00</li><li>Resumo dos Impactos em 31/12/2018:</li></ul>
+<ul><li>Impacto total no Resultado do ano de 2018: Redução de R$ 20.000,00 (soma de R$ 8.000,00 de depreciação e R$ 12.000,00 de despesa financeira).</li></ul>
+<ul><li>Saldo Contábil do Ativo de Direito de Uso: R$ 992.000,00 (Custo de R$ 1.000.000,00 deduzido de R$ 8.000,00 da depreciação).</li></ul>
+<ul><li>Saldo Contábil do Passivo de Arrendamento: R$ 979.865,00.</li></ul>
+    </div>
+  </div>
+</section>
+
+<section class="slide " data-index="6">
+  <div class="topline">Questão 7 de 9</div>
+  <h2>📘 Questão 7</h2>
+  <div class="badge">FCC - AFRE GO/SEFAZ GO/2018</div>
+  <div class="box question">
+    <p>FCC - AFRE GO/SEFAZ GO/2018<br>7)  Uma empresa realizou, em 31/12/2016, um contrato de arrendamento mercantil de um equipamento industrial. O contrato tem prazo de 8 anos, a empresa pagará 8 parcelas anuais de R$ 837.338,81, vencendo-se a primeira parcela em 31/12/2017, e a taxa implícita de juros no contrato é 7% ao ano. O valor presente das parcelas do contrato, na data de início do arrendamento, era R$ 5.000.000,00 (igual ao valor justo do equipamento) e a empresa pretende ficar com o equipamento após o término do contrato. A vida útil estimada para o equipamento é 10 anos e o valor residual esperado é R$ 800.000,00. Com base nestas informações, a despesa total reconhecida na Demonstração do Resultado de 2017, decorrente da operação de arrendamento mercantil realizada foi, em reais, <br>a)  837.338,81. <br>b)  420.000,00. <br>c)  770.000,00. <br>d)  350.000,00. <br>e)  750.000,00.</p>
+  </div>
+  <div class="answer">
+    <h3>✅ Gabarito: Letra C</h3>
+    <div class="box resolution">
+      <p>De acordo com o Pronunciamento Técnico CPC 06 (R2), a empresa (na condição de arrendatária) deve contabilizar este contrato reconhecendo inicialmente um ativo de direito de uso e um passivo de arrendamento.<br>Abaixo detalho o passo a passo da contabilização para o primeiro ano da operação (2017):<br>1. Reconhecimento Inicial (em 31/12/2016) Na data de início do contrato, a empresa deve mensurar o passivo de arrendamento pelo valor presente dos pagamentos que não foram efetuados nessa data, descontados pela taxa implícita de 7% ao ano. O problema já fornece esse valor presente: R$ 5.000.000,00. O ativo de direito de uso deve ser mensurado inicialmente ao custo, que compreende o valor da mensuração inicial do passivo de arrendamento. Portanto, o ativo também será de R$ 5.000.000,00.<br>Lançamento Contábil Inicial (31/12/2016):</p>
+<ul><li>Débito: Ativo de Direito de Uso - Equipamentos (Ativo Não Circulante): R$ 5.000.000,00</li></ul>
+<ul><li>Crédito: Passivo de Arrendamento (Circulante e Não Circulante): R$ 5.000.000,00</li><li>2. Mensuração Subsequente: Depreciação do Ativo (Ano de 2017) A norma estabelece que, se o contrato transferir a propriedade ou se houver a certeza razoável/intenção de o arrendatário ficar com o equipamento ao fim do prazo, o ativo de direito de uso deve ser depreciado desde a data de início até o fim da vida útil do ativo subjacente.</li></ul>
+<ul><li>Prazo de Depreciação: Deve-se utilizar a vida útil estimada do equipamento de 10 anos, e não o prazo do contrato de 8 anos.</li></ul>
+<ul><li>Base de Cálculo: Custo inicial do ativo (R$ 5.000.000,00) subtraído do valor residual esperado (R$ 800.000,00) = R$ 4.200.000,00.</li></ul>
+<ul><li>Despesa de Depreciação Anual: R$ 4.200.000,00 / 10 anos = R$ 420.000,00.</li><li>Lançamento Contábil da Depreciação (31/12/2017):</li></ul>
+<ul><li>Débito: Despesa com Depreciação (Resultado): R$ 420.000,00</li></ul>
+<ul><li>Crédito: Depreciação Acumulada (Ativo Não Circulante): R$ 420.000,00</li><li>3. Mensuração Subsequente: Passivo e Juros (Ano de 2017) Após a data de início, o passivo de arrendamento deve ser aumentado para refletir os juros incorridos (produzindo uma taxa de juros periódica constante sobre o saldo) e reduzido pelos pagamentos efetuados. Os juros devem ser apresentados na Demonstração do Resultado separadamente do encargo de depreciação.</li></ul>
+<ul><li>Despesa Financeira (Juros em 2017): R$ 5.000.000,00 x 7% a.a. = R$ 350.000,00.</li></ul>
+<ul><li>Pagamento da 1ª Parcela: R$ 837.338,81.</li></ul>
+<ul><li>Amortização do Principal do Passivo: R$ 837.338,81 (parcela) - R$ 350.000,00 (juros) = R$ 487.338,81.</li></ul>
+<ul><li>Novo Saldo do Passivo (para 2018): R$ 5.000.000,00 - R$ 487.338,81 = R$ 4.512.661,19.</li><li>Lançamentos Contábeis do Pagamento e Juros (31/12/2017):</li></ul>
+<ul><li>Débito: Despesa Financeira - Juros de Arrendamento (Resultado): R$ 350.000,00</li></ul>
+<ul><li>Débito: Passivo de Arrendamento (Circulante): R$ 487.338,81</li></ul>
+<ul><li>Crédito: Caixa/Bancos (Ativo Circulante): R$ 837.338,81</li><li>Resumo dos Impactos após o primeiro ano (31/12/2017):</li></ul>
+<ul><li>Impacto total no Resultado em 2017: Redução de R$ 770.000,00 (soma de R$ 420.000,00 de despesa de depreciação com R$ 350.000,00 de despesa financeira).</li></ul>
+<ul><li>Saldo Contábil do Ativo de Direito de Uso: R$ 4.580.000,00 (Custo de R$ 5.000.000,00 deduzido da depreciação acumulada de R$ 420.000,00).</li></ul>
+<ul><li>Saldo Contábil do Passivo de Arrendamento: R$ 4.512.661,19.</li></ul>
+    </div>
+  </div>
+</section>
+
+<section class="slide " data-index="7">
+  <div class="topline">Questão 9 de 9</div>
+  <h2>📘 Questão 9</h2>
+  <div class="badge">FCC - AFRE (SEF SC)/SEF SC/Auditoria e Fiscalização/2018</div>
+  <div class="box question">
+    <p>FCC - AFRE (SEF SC)/SEF SC/Auditoria e Fiscalização/2018<br>9)  Em 30/11/2017, a Cia. Segura adquiriu um caminhão por meio de um contrato de arrendamento mercantil. O contrato estabelecia o pagamento de 36 prestações mensais, iguais e consecutivas no valor de R$ 8.000,00 cada, vencendo a primeira prestação em 31/12/2017. O valor presente das prestações, na data de início do contrato, era R$ 245.000,00 (igual ao valor justo do caminhão nessa data) e a taxa de juros implícita na operação era 0,9% ao mês. A vida útil estimada do caminhão na data de aquisição foi 6 anos e o valor residual estimado pela empresa foi R$ 29.000,00. A empresa adota o método das quotas constantes para a despesa de depreciação e pretende ficar com o caminhão no final do prazo do arrendamento.<br>A Cia. Segura reconheceu, em 30/11/2017, um passivo no valor líquido de<br>a)  R$ 288.000,00 e não houve nenhuma despesa no ano.<br>b)  R$ 288.000,00 e despesa financeira no valor de R$ 2.592,00, no mês de dezembro de 2017.<br>c)  R$ 245.000,00 e despesa financeira no valor de R$ 43.000,00, no mês de dezembro de 2017.<br>d)  R$ 245.000,00 e despesa financeira no valor de R$ 1.194,44, no mês de dezembro de 2017.<br>e)  R$ 245.000,00 e despesa financeira no valor de R$ 2.205,00, no mês de dezembro de 2017</p>
+  </div>
+  <div class="answer">
+    <h3>✅ Gabarito: Letra E</h3>
+    <div class="box resolution">
+      <p>De acordo com o Pronunciamento Técnico CPC 06 (R2), a Cia. Segura (arrendatária) deve contabilizar este contrato reconhecendo inicialmente um ativo de direito de uso e um passivo de arrendamento.<br>Abaixo detalho o passo a passo da contabilização para o primeiro mês da operação (dezembro de 2017):<br>1. Reconhecimento Inicial (em 30/11/2017) Na data de início do contrato, a empresa deve mensurar o passivo de arrendamento pelo valor presente dos pagamentos do arrendamento descontados pela taxa implícita de 0,9% ao mês. O problema já fornece esse valor presente: R$ 245.000,00. O ativo de direito de uso deve ser mensurado inicialmente ao custo, que compreende o valor da mensuração inicial do passivo de arrendamento. Portanto, o ativo também será registrado por R$ 245.000,00.<br>Lançamento Contábil Inicial:</p>
+<ul><li>Débito: Ativo de Direito de Uso - Caminhões (Ativo Não Circulante): R$ 245.000,00</li></ul>
+<ul><li>Crédito: Passivo de Arrendamento (Circulante e Não Circulante): R$ 245.000,00</li><li>2. Mensuração Subsequente: Depreciação do Ativo (Dezembro de 2017) A norma estabelece que, se o contrato transferir a propriedade ou se a empresa pretender ficar com o ativo ao fim do prazo (o que é o caso da Cia. Segura), o ativo de direito de uso deve ser depreciado desde a data de início até o fim da vida útil do ativo subjacente.</li></ul>
+<ul><li>Prazo de Depreciação: Deve-se utilizar a vida útil estimada do caminhão de 6 anos (72 meses), e não o prazo de pagamento de 36 meses.</li></ul>
+<ul><li>Base de Cálculo: Custo inicial do ativo (R$ 245.000,00) subtraído do valor residual esperado ao final da vida útil (R$ 29.000,00) = R$ 216.000,00.</li></ul>
+<ul><li>Despesa de Depreciação Mensal: R$ 216.000,00 / 72 meses = R$ 3.000,00.</li><li>Lançamento Contábil da Depreciação (31/12/2017):</li></ul>
+<ul><li>Débito: Despesa com Depreciação (Resultado): R$ 3.000,00</li></ul>
+<ul><li>Crédito: Depreciação Acumulada (Ativo Não Circulante): R$ 3.000,00</li><li>3. Mensuração Subsequente: Passivo e Juros (Dezembro de 2017) Após a data de início, o passivo de arrendamento deve ser aumentado para refletir os juros incorridos em cada período (produzindo uma taxa periódica constante sobre o saldo) e reduzido pelos pagamentos efetuados. Na Demonstração do Resultado, a despesa de juros deve ser apresentada separadamente do encargo de depreciação.</li></ul>
+<ul><li>Despesa Financeira (Juros do 1º mês): R$ 245.000,00 x 0,9% a.m. = R$ 2.205,00.</li></ul>
+<ul><li>Pagamento da 1ª Parcela: R$ 8.000,00.</li></ul>
+<ul><li>Amortização do Principal do Passivo: R$ 8.000,00 (parcela) - R$ 2.205,00 (juros) = R$ 5.795,00.</li></ul>
+<ul><li>Novo Saldo do Passivo: R$ 245.000,00 - R$ 5.795,00 = R$ 239.205,00.</li><li>Lançamentos Contábeis do Pagamento e Juros (31/12/2017):</li></ul>
+<ul><li>Débito: Despesa Financeira - Juros de Arrendamento (Resultado): R$ 2.205,00</li></ul>
+<ul><li>Débito: Passivo de Arrendamento (Circulante): R$ 5.795,00</li></ul>
+<ul><li>Crédito: Caixa/Bancos (Ativo Circulante): R$ 8.000,00</li><li>Resumo dos Impactos em 31/12/2017:</li></ul>
+<ul><li>Impacto total no Resultado de 2017: Redução de R$ 5.205,00 (soma de R$ 3.000,00 de depreciação com R$ 2.205,00 de juros).</li></ul>
+<ul><li>Saldo Contábil do Ativo de Direito de Uso: R$ 242.000,00 (Custo de R$ 245.000,00 deduzido de R$ 3.000,00 da depreciação).</li></ul>
+<ul><li>Saldo Contábil do Passivo de Arrendamento: R$ 239.205,00.</li></ul>
+    </div>
+  </div>
+</section>
+
+<section class="slide " data-index="8">
+  <div class="topline">Questão 10 de 9</div>
+  <h2>📘 Questão 10</h2>
+  <div class="badge">FCC - AFRE (SEFAZ MA)/SEFAZ MA/Administração Tributária/2016</div>
+  <div class="box question">
+    <p>FCC - AFRE (SEFAZ MA)/SEFAZ MA/Administração Tributária/2016<br>10)  Uma sociedade por ações utiliza um equipamento obtido por meio de um contrato de arrendamento mercantil financeiro que foi iniciado em 01/12/2015. Pelo contrato de arrendamento, a empresa deverá pagar 48 parcelas mensais de R$ 28.631,46 e um valor residual garantido de R$ 200.000,00 que vence junto com a última parcela mensal. A taxa de juros implícita no contrato é 1,8% ao mês e o valor presente dos pagamentos na data de início do contrato era R$ 1.000.000,00. O valor justo do equipamento na data de início do arrendamento mercantil era R$ 1.200.000,00, a empresa definiu que vai utilizá-lo por 8 anos e no final deste prazo de utilização será possível vendê-lo por um valor líquido de despesas de vendas de R$ 232.000,00. <br>Sabendo-se que para fins fiscais as parcelas mensais são consideradas despesas dedutíveis pelo valor integral e que a empresa calcula a depreciação de seus equipamentos pelo método das quotas constantes, a empresa deveria evidenciar na demonstração do resultado do ano de 2015, em reais, exclusivamente em relação ao contrato de arrendamento mercantil: <br>a)  Despesa de arrendamento = R$ 28.631,46 <br>b)  Despesa de depreciação = R$ 10.416,67 e Despesa de arrendamento = R$ 28.631,46 <br>c)  Despesa de depreciação = R$ 12.500,00 e Despesa financeira = R$ 21.600,00 <br>d)  Despesa de depreciação = R$ 8.000,00 e Despesa financeira = R$ 18.000,00 <br>e)  Despesa de depreciação = R$ 10.083,33 e Despesa financeira = R$ 18.000,00</p>
+  </div>
+  <div class="answer">
+    <h3>✅ Gabarito: Letra D</h3>
+    <div class="box resolution">
+      <p>O impacto total a ser evidenciado na Demonstração do Resultado do ano de 2015, exclusivamente em relação a esse contrato de arrendamento mercantil, é uma despesa de R$ 26.000,00.<br>Essa despesa é composta pela depreciação do ativo de direito de uso e pelos juros sobre o passivo de arrendamento correspondentes ao único mês de vigência do contrato em 2015 (dezembro). A informação fiscal sobre a dedutibilidade das parcelas afeta apenas a apuração de impostos (como IRPJ e CSLL no LALUR), não alterando a contabilização da despesa societária exigida pela norma.<br>Abaixo detalho o passo a passo da contabilização com base no CPC 06 (R2):<br>1. Reconhecimento Inicial (em 01/12/2015) Na data de início do contrato, a empresa (arrendatária) deve mensurar o passivo de arrendamento pelo valor presente dos pagamentos descontados. O problema já nos fornece esse valor: R$ 1.000.000,00. O ativo de direito de uso também deve ser mensurado inicialmente ao custo, que compreende o valor dessa mensuração inicial do passivo. O valor justo de R$ 1.200.000,00 não é utilizado para a mensuração inicial neste caso.<br>2. Despesa com Depreciação (Dezembro de 2015) Como a empresa definiu que continuará a utilizar o equipamento por 8 anos (e posteriormente o venderá), o contexto demonstra que ela ficará com o ativo após o término do contrato de 48 meses. A regra estabelece que, em casos onde o ativo será mantido pela empresa (refletindo a transferência de propriedade ou intenção de compra), a depreciação deve ocorrer desde a data de início até o fim da vida útil do ativo subjacente.</p>
+<ul><li>Prazo de Depreciação: 8 anos (96 meses).</li></ul>
+<ul><li>Base de Cálculo (Valor Depreciável): Custo inicial do ativo (R$ 1.000.000,00) deduzido do valor residual líquido esperado de venda ao fim da vida útil (R$ 232.000,00) = R$ 768.000,00.</li></ul>
+<ul><li>Despesa de Depreciação (1 mês): R$ 768.000,00 / 96 meses = R$ 8.000,00.</li><li>3. Despesa Financeira com Juros (Dezembro de 2015) O passivo de arrendamento deve ser aumentado para refletir os juros incorridos, os quais devem produzir uma taxa constante sobre o saldo remanescente do passivo. Os juros são reconhecidos no resultado separadamente da despesa de depreciação.</li></ul>
+<ul><li>Cálculo dos Juros: Saldo do passivo (R$ 1.000.000,00) x taxa implícita de 1,8% ao mês.</li></ul>
+<ul><li>Despesa Financeira (1 mês): = R$ 18.000,00.</li><li>Soma do Impacto no Resultado de 2015: R$ 8.000,00 (Depreciação) + R$ 18.000,00 (Juros) = R$ 26.000,00.</li></ul>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<div class="controls">
+  <button onclick="prevSlide()">⬅ Voltar</button>
+  <button onclick="nextSlide()">Avançar ➡</button>
+  <button class="restart" onclick="goToSlide(0)">🔄 Recomeçar</button>
+</div>
+
+<div class="jump" id="jump"></div>
+
+<footer>
+  Curso de Contabilidade Professor Moreira<br>
+  WhatsApp (61) 98532-3574
+</footer>
+</div>
+
+<script>
+const slides = document.querySelectorAll('.slide');
+const progress = document.getElementById('progress');
+const jump = document.getElementById('jump');
+let current = Number(localStorage.getItem('arrendamentoSlide') || 0);
+
+function renderJump(){
+  jump.innerHTML = '';
+  slides.forEach((s, i) => {
+    const b = document.createElement('button');
+    b.textContent = i + 1;
+    b.onclick = () => goToSlide(i);
+    jump.appendChild(b);
+  });
+}
+
+function showSlide(){
+  if(current < 0) current = slides.length - 1;
+  if(current >= slides.length) current = 0;
+  slides.forEach((s, i) => s.classList.toggle('active', i === current));
+  progress.style.width = ((current + 1) / slides.length * 100) + '%';
+  localStorage.setItem('arrendamentoSlide', current);
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+}
+
+function nextSlide(){ current++; showSlide(); }
+function prevSlide(){ current--; showSlide(); }
+function goToSlide(i){ current = i; showSlide(); }
+
+document.addEventListener('keydown', (e) => {
+  if(e.key === 'ArrowRight') nextSlide();
+  if(e.key === 'ArrowLeft') prevSlide();
+});
+
+renderJump();
+showSlide();
+</script>
+</body>
+</html>
